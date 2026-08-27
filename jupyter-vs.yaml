@@ -1,0 +1,19 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: jupyter-vs
+  namespace: jhub
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - default/istio-gateway  # 하이픈(-) 없이 문자열로 바로 작성
+  http:
+  - match:
+    - uri:
+        prefix: /jupyter
+    route:
+    - destination:
+        host: proxy-public.jhub.svc.cluster.local
+        port:
+          number: 80

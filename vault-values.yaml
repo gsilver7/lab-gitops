@@ -1,0 +1,11 @@
+server:
+  standalone:
+    enabled: true
+  dataStorage:
+    enabled: true
+    size: 5Gi
+    storageClass: local-path
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: 100m

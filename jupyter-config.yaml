@@ -1,0 +1,22 @@
+# config.yaml 예시
+singleuser:
+  image:
+    name: jupyter/datascience-notebook
+    tag: latest
+  cpu:
+    limit: 8        # 최대 8코어까지만 사용 가능
+    guarantee: 1    # 최소 1코어 보장
+  memory:
+    limit: 8G       # 최대 8GB RAM
+    guarantee: 2G
+
+
+hub:
+  db:
+    # 기본 PVC 대신 메모리/임시 sqlite 등을 사용하도록 우회
+    type: sqlite-memory
+    # 또는 기본 제공되는 영구 볼륨 설정을 끄기
+  baseUrl: /jupyter
+proxy:
+  service:
+    type: ClusterIP

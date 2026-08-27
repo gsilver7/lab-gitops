@@ -1,0 +1,219 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab-dashboard-html
+  namespace: default
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>k8s lab</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --card: #181b22;
+        --card-hover: #1f232c;
+        --border: #272b35;
+        --text: #e4e6eb;
+        --muted: #8b919e;
+        --accent: #6ea8fe;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                     "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        min-height: 100vh;
+        padding: 48px 24px;
+      }
+      .wrap { max-width: 1000px; margin: 0 auto; }
+      header { margin-bottom: 40px; }
+      h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.3px; }
+      .host {
+        color: var(--muted); font-size: 13px; margin-top: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      h2 {
+        font-size: 12px; font-weight: 600; color: var(--muted);
+        text-transform: uppercase; letter-spacing: 1px;
+        margin: 36px 0 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+      }
+      a.card {
+        display: block; padding: 18px 20px;
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 10px; text-decoration: none; color: inherit;
+        transition: background .15s, border-color .15s, transform .15s;
+      }
+      a.card:hover {
+        background: var(--card-hover);
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .name { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+      .desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+      .port {
+        display: inline-block; margin-top: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px; color: var(--accent);
+        background: rgba(110,168,254,.1);
+        padding: 2px 7px; border-radius: 4px;
+      }
+      footer {
+        margin-top: 48px; padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--muted); font-size: 12px; line-height: 1.7;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--card); padding: 1px 5px; border-radius: 3px;
+        font-size: 11.5px;
+      }
+    </style>
+    </head>
+    <body>
+    <div class="wrap">
+
+      <header>
+        <h1>Kubernetes Lab</h1>
+        <div class="host" id="host"></div>
+      </header>
+
+      <h2>Application</h2>
+      <div class="grid">
+        <a class="card" href="" data-port="31138">
+          <div class="name">trainticket <span style="color:var(--accent)">via VirtualService</span></div>
+          <div class="desc">기차표 예매. 40개 마이크로서비스 + 서비스별 MongoDB. Istio 전용 API 경유</div>
+          <span class="port">:31138</span>
+        </a>
+        <a class="card" href="" data-port="31255">
+          <div class="name">Online Boutique <span style="color:var(--accent)">via HTTPRoute</span></div>
+          <div class="desc">쇼핑몰. 11개 서비스 gRPC 통신. Gateway API 표준 경유</div>
+          <span class="port">:31255</span>
+        </a>
+      </div>
+
+      <h2>Observability</h2>
+      <div class="grid">
+        <a class="card" href="" data-port="30529">
+          <div class="name">Kiali</div>
+          <div class="desc">Istio 서비스 맵. 누가 누구를 호출하는지 위상 그래프</div>
+          <span class="port">:30529</span>
+        </a>
+        <a class="card" href="" data-port="31838">
+          <div class="name">Hubble UI</div>
+          <div class="desc">Cilium eBPF 네트워크 흐름. 커널에서 본 패킷과 정책 차단</div>
+          <span class="port">:31838</span>
+        </a>
+        <a class="card" href="" data-port="32090">
+          <div class="name">Grafana</div>
+          <div class="desc">메트릭 대시보드. 시계열 차트와 Istio 기본 대시보드</div>
+          <span class="port">:32090</span>
+        </a>
+        <a class="card" href="" data-port="32280">
+          <div class="name">Jaeger</div>
+          <div class="desc">분산 트레이싱. 요청 하나의 전체 경로와 구간별 소요 시간</div>
+          <span class="port">:32280</span>
+        </a>
+        <a class="card" href="" data-port="30768">
+          <div class="name">Prometheus</div>
+          <div class="desc">메트릭 원본. PromQL로 직접 쿼리</div>
+          <span class="port">:30768</span>
+        </a>
+      </div>
+
+      <h2>Platform</h2>
+      <div class="grid">
+        <a class="card" href="" data-port="30787" data-scheme="https">
+          <div class="name">ArgoCD</div>
+          <div class="desc">GitOps. Git과 클러스터 상태를 비교하고 동기화</div>
+          <span class="port">:30787 (https)</span>
+        </a>
+        <a class="card" href="" data-port="31255" data-scheme="http" data-path="/jupyter">
+          <div class="name">JupyterHub</div>
+          <div class="desc">Jypyter. gpu 기반의 학습 플랫폼</div>
+          <span class="port">:31255 (https)</span>
+        </a>
+        </div>
+
+      <footer>
+        Cluster: kubeadm v1.30.14 &nbsp;·&nbsp; CNI: Cilium 1.19.5 &nbsp;·&nbsp; Mesh: Istio 1.30.3<br>
+        포트가 바뀌면 <code>kubectl get svc -A | grep NodePort</code> 로 확인 후 ConfigMap 수정
+      </footer>
+
+    </div>
+
+    <script>
+      // 이 페이지에 접속한 호스트를 그대로 사용 -> 서버 IP가 바뀌어도 링크가 따라감
+      var host = location.hostname;
+      document.getElementById('host').textContent = host;
+      document.querySelectorAll('a.card').forEach(function (a) {
+        var scheme = a.dataset.scheme || 'http';
+        var path = a.dataset.path || '';
+        a.href = scheme + '://' + host + ':' + a.dataset.port + path;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
+    </script>
+    </body>
+    </html>
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-dashboard
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-dashboard
+  template:
+    metadata:
+      labels:
+        app: lab-dashboard
+      annotations:
+        sidecar.istio.io/inject: "false"
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            cpu: 100m
+            memory: 64Mi
+      volumes:
+      - name: html
+        configMap:
+          name: lab-dashboard-html
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab-dashboard
+  namespace: default
+spec:
+  type: NodePort
+  selector:
+    app: lab-dashboard
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30000
